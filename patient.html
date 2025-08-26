@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinic Patient Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5faff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+    h2 {
+      text-align: center;
+      color: #0077cc;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.3rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 0.8rem;
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    .success {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 6px;
+      background-color: #e6ffed;
+      color: #0f5132;
+      display: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Clinic Patient Registration</h2>
+    <form id="patientForm">
+      <label>Full Name *</label>
+      <input type="text" name="fullName" required />
+
+      <label>Date of Birth *</label>
+      <input type="date" name="dob" required />
+
+      <label>Gender *</label>
+      <select name="gender" required>
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label>Contact Number *</label>
+      <input type="tel" name="contact" required />
+
+      <label>Email Address</label>
+      <input type="email" name="email" />
+
+      <label>Address</label>
+      <textarea name="address"></textarea>
+
+      <label>Medical History / Notes</label>
+      <textarea name="medicalHistory"></textarea>
+
+      <button type="submit">Register & Get ID</button>
+    </form>
+    <div class="success" id="successMsg">
+      ✅ Thank you! Your registration is complete.  
+      Your Patient ID card will be issued shortly.
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("patientForm");
+    const successMsg = document.getElementById("successMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = Object.fromEntries(new FormData(form).entries());
+
+      try {
+        const response = await fetch("http://localhost:5678/webhook-test/ce3084d4-6e50-433b-84f3-9b1beb19d7d3", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        });
+
+        if (response.ok) {
+          form.reset();
+          successMsg.style.display = "block";
+        } else {
+          alert("❌ Failed to submit. Please try again.");
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        alert("⚠️ An error occurred. Check console for details.");
+      }
+    });
+  </script>
+</body>
+</html>

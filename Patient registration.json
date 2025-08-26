@@ -1,0 +1,581 @@
+{
+  "name": "Patient registration",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ce3084d4-6e50-433b-84f3-9b1beb19d7d3",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2b33e178-30cf-4e65-b627-af6fec78253f",
+      "name": "Webhook",
+      "webhookId": "ce3084d4-6e50-433b-84f3-9b1beb19d7d3"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1I4Sj2ME9kzyRUy7Z7rVxSc9IYlNeEOvu1qkeIVZb9yI",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1I4Sj2ME9kzyRUy7Z7rVxSc9IYlNeEOvu1qkeIVZb9yI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Webhook').item.json.body.dob }}{{ $('Webhook').item.json.body.contact }}",
+            "Name": "={{ $('Webhook').item.json.body.fullName }}",
+            "DOB": "={{ $('Webhook').item.json.body.dob }}",
+            "Gender": "={{ $('Webhook').item.json.body.gender }}",
+            "contact": "={{ $('Webhook').item.json.body.contact }}",
+            "Email": "={{ $('Webhook').item.json.body.email }}",
+            "Address": "={{ $('Webhook').item.json.body.address }}",
+            "History": "={{ $('Webhook').item.json.body.medicalHistory }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "DOB",
+              "displayName": "DOB",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Gender",
+              "displayName": "Gender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contact",
+              "displayName": "contact",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "History",
+              "displayName": "History",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "next appointment",
+              "displayName": "next appointment",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        704,
+        192
+      ],
+      "id": "9e894d96-e5bd-4d3d-acb7-9e99e64386aa",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yuOlo2E55hF2cawu",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1I4Sj2ME9kzyRUy7Z7rVxSc9IYlNeEOvu1qkeIVZb9yI",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1I4Sj2ME9kzyRUy7Z7rVxSc9IYlNeEOvu1qkeIVZb9yI/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID",
+              "lookupValue": "={{ $json.body.dob }}{{ $json.body.contact }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "1d132567-2c05-469e-8834-81c3b83c9776",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yuOlo2E55hF2cawu",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f1c1c038-7c58-466d-984f-f1c0a4dbec48",
+              "leftValue": "={{ $json.ID }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "68614be0-02ef-4b5e-9ba6-cb32c91c9251",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "content": "Checking if data exists already.",
+        "height": 240,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        384,
+        -64
+      ],
+      "typeVersion": 1,
+      "id": "166ae5dc-4596-4c89-9d51-f8afabbea1b5",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.pdfshift.io/v3/convert/pdf",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "sk_abe2add271df2c40254a105eaece23bdecb2148b"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "source",
+              "value": "=<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Patient ID Card</title>\n  <style>\n    body {\n      background-color: #f0f8ff; /* light blue background */\n      font-family: Arial, sans-serif;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      margin: 0;\n    }\n    .id-card {\n      border: 2px solid #0077cc;\n      padding: 20px;\n      width: 300px;\n      background: #ffffff;\n      text-align: center;\n      border-radius: 12px;\n      box-shadow: 0 4px 10px rgba(0,0,0,0.1);\n    }\n    .id-card h3 {\n      margin-top: 0;\n      color: #0077cc;\n    }\n    .id-card p {\n      margin: 8px 0;\n      font-size: 14px;\n    }\n    .patient-id {\n      margin-top: 12px;\n      font-weight: bold;\n      font-size: 16px;\n      color: #333;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"id-card\">\n    <h3>Clinic Patient ID</h3>\n    <p><b>Name:</b> {{ $json.Name }} </p>\n    <p><b>DOB:</b> {{ $json.DOB }}</p>\n    <p><b>Gender:</b> {{ $json.Gender }}</p>\n    <p class=\"patient-id\"><b>Patient ID:</b> {{ $json.ID }}</p>\n  </div>\n</body>\n</html>\n"
+            },
+            {
+              "name": "landscape",
+              "value": "false"
+            },
+            {
+              "name": "use_print",
+              "value": "false"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "={{ $json.ID }}.pdf"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        192
+      ],
+      "id": "59220123-2152-4400-ab4a-dc306fe10f85",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "={{ $json.ID }}.pdf",
+        "name": "={{ $json.ID }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1WHyqOs4qfM2oiTbqFPoM_Y4jZT9fftWh",
+          "mode": "list",
+          "cachedResultName": "Patient id card n8n",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1WHyqOs4qfM2oiTbqFPoM_Y4jZT9fftWh"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1120,
+        336
+      ],
+      "id": "00a97758-3b59-48ef-9ca3-074d24cd2810",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "y6SjLQp0z5Zu8szW",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "={{ $('Get row(s) in sheet').item.json.ID }}",
+        "returnAll": true,
+        "filter": {
+          "whatToSearch": "files"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        704,
+        -176
+      ],
+      "id": "f3d8bf66-52ba-41f7-b862-5a1716bd3dcd",
+      "name": "Search files and folders",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "y6SjLQp0z5Zu8szW",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('If').item.json.Email }}",
+        "subject": "Your Id card for hospital",
+        "emailType": "text",
+        "message": "Hello user here's your id card.",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "=data"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1168,
+        -176
+      ],
+      "id": "4e03f872-28cd-4281-af03-a0a42c677a69",
+      "name": "Send a message",
+      "webhookId": "1fa000eb-3b5b-4412-93c0-62efb1885127",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "rupIEk2RXqsv2YWE",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        944,
+        -176
+      ],
+      "id": "13783893-21cc-4991-8a44-d8be800bd7ba",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "y6SjLQp0z5Zu8szW",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Hospital ID card.",
+        "emailType": "text",
+        "message": "Please download your id card.",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "={{ $json.ID }}.pdf"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1120,
+        64
+      ],
+      "id": "ad24b884-7952-4f9e-a076-29f656c95228",
+      "name": "Send a message2",
+      "webhookId": "8bf7db0f-d021-4e82-8f05-c353f11de559",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "rupIEk2RXqsv2YWE",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Mailing the existing user their id.",
+        "height": 208,
+        "width": 736,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        624,
+        -224
+      ],
+      "typeVersion": 1,
+      "id": "d20046cf-da20-42c0-9a79-06ab0b459ba7",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Appending New user and mailing their id card ",
+        "height": 464,
+        "width": 672,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        624,
+        32
+      ],
+      "typeVersion": 1,
+      "id": "4fcfa9c6-6f37-47df-a8a8-2d1f6fb83467",
+      "name": "Sticky Note2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        []
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fe5958a9-2300-4a0b-814e-0945ccc29988",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "095b559af0adfa676e5daf59f28ed57f6a8666aea590d03ea6b30cb19eacd9f2"
+  },
+  "id": "3draobWwPtfi1HGb",
+  "tags": []
+}
